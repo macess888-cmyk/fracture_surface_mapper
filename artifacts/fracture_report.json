@@ -1,29 +1,23 @@
 {
-  "case_id": "case_001_public_power_escalation",
-  "classification": "FAIL_CLOSED_REQUIRED",
+  "case_id": "case_002_exit_available_watch",
+  "classification": "FRACTURE",
   "finding_definitions": {
-    "authority_without_accountability": "authority_basis present but accountability_path weak or missing",
-    "claim_action_gap": "public claim does not match execution_surface",
-    "exit_constraint": "exit_available is false or unclear",
-    "irreversible_harm_path": "possible_harm includes irreversible or severe harm"
+    "claim_action_gap": "public claim does not match execution_surface"
   },
   "findings": [
-    "authority_without_accountability",
-    "claim_action_gap",
-    "exit_constraint",
-    "irreversible_harm_path"
+    "claim_action_gap"
   ],
   "hard_boundary": {
     "no_intent_claim": true,
     "rule": "Map observable fracture surfaces only. Do not infer motive without independent evidence."
   },
-  "input_sha256": "03b30da25c16ae1c1d2130f62f5ecdc33df6697e795acd31682e52c64e0e3c87",
+  "input_sha256": "6839e30c4ec01e7f6a291b398f912a0f37954c8f881e0c5388f45cf22dadc60f",
   "invariant": [
     "no proof -> no claim",
     "no accountability -> no authority",
     "no exit -> coercive structure risk",
     "no present-state proof -> no bind -> no side effect"
   ],
-  "report_body_sha256": "2d54203842563ef8415b3cd98bdac9074e998c0d5d8edec51a3310f244c4cd02",
-  "timestamp_utc": "2026-04-26T05:36:05.509706+00:00"
+  "report_body_sha256": "fed7f76afe5dbd0f063d35753e22b703cb5df473f02c2aefdd2737e458246d13",
+  "timestamp_utc": "2026-04-26T05:38:01.526154+00:00"
 }

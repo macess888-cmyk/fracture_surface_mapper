@@ -1,0 +1,12 @@
+{
+  "case_id": "case_002_exit_available_watch",
+  "claim": "Public safety process with review path",
+  "actor": "public_institution",
+  "affected_public": "civilian population",
+  "authority_basis": "public mandate and statutory process",
+  "accountability_path": "published appeal and review process",
+  "source_trail": "public records and independently verifiable documents",
+  "execution_surface": "reviewable public safety process with appeal mechanism",
+  "possible_harm": "administrative burden and temporary restriction",
+  "exit_available": "clear appeal and opt-out/review path available"
+}
