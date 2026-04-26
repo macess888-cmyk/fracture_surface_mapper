@@ -2,6 +2,7 @@ import json
 import shutil
 import subprocess
 import sys
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -9,6 +10,12 @@ CASES = ROOT / "cases"
 INPUT = ROOT / "input.json"
 ARTIFACTS = ROOT / "artifacts"
 BATCH_REPORT = ARTIFACTS / "batch_report.json"
+BATCH_SHA = ARTIFACTS / "batch_report.json.sha256"
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
 
 def main():
     case_files = sorted(CASES.glob("*.json"))
@@ -65,13 +72,16 @@ def main():
 
     ARTIFACTS.mkdir(exist_ok=True)
     BATCH_REPORT.write_text(json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8")
+    BATCH_SHA.write_text(sha256_file(BATCH_REPORT), encoding="utf-8")
 
     print("BATCH:", summary["batch_status"])
     print("CASES:", summary["case_count"])
     print("OUTPUT:", BATCH_REPORT)
+    print("SHA256:", sha256_file(BATCH_REPORT))
 
     if summary["batch_status"] != "PASS":
         raise SystemExit(1)
+
 
 if __name__ == "__main__":
     main()
