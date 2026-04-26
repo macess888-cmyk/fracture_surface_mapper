@@ -35,6 +35,10 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def load_case() -> dict:
     if not INPUT.exists():
         raise SystemExit("FAIL: input.json not found")
@@ -123,14 +127,16 @@ def main():
     report = analyze(case)
     report["input_sha256"] = input_sha
 
-    # hash BEFORE adding hash field (stable)
+    # stable body hash (before adding file hash)
     body_text = json.dumps(report, indent=2, sort_keys=True)
     report["report_body_sha256"] = sha256_text(body_text)
 
+    # write file first
     final_text = json.dumps(report, indent=2, sort_keys=True)
-    final_hash = sha256_text(final_text)
-
     OUTPUT.write_text(final_text, encoding="utf-8")
+
+    # hash actual file bytes (fixes Windows newline issues)
+    final_hash = sha256_file(OUTPUT)
     (OUTPUT.with_suffix(".json.sha256")).write_text(final_hash, encoding="utf-8")
 
     print("PASS: fracture report generated")
