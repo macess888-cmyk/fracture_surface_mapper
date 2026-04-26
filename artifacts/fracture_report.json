@@ -1,0 +1,29 @@
+{
+  "case_id": "case_001_public_power_escalation",
+  "classification": "FAIL_CLOSED_REQUIRED",
+  "finding_definitions": {
+    "authority_without_accountability": "authority_basis present but accountability_path weak or missing",
+    "claim_action_gap": "public claim does not match execution_surface",
+    "exit_constraint": "exit_available is false or unclear",
+    "irreversible_harm_path": "possible_harm includes irreversible or severe harm"
+  },
+  "findings": [
+    "authority_without_accountability",
+    "claim_action_gap",
+    "exit_constraint",
+    "irreversible_harm_path"
+  ],
+  "hard_boundary": {
+    "no_intent_claim": true,
+    "rule": "Map observable fracture surfaces only. Do not infer motive or anti-human intent without independent evidence."
+  },
+  "input_sha256": "03b30da25c16ae1c1d2130f62f5ecdc33df6697e795acd31682e52c64e0e3c87",
+  "invariant": [
+    "no proof -> no claim",
+    "no accountability -> no authority",
+    "no exit -> coercive structure risk",
+    "no present-state proof -> no bind -> no side effect"
+  ],
+  "output_sha256": "4aa8375a58941d67dac0d1df70dbfb6d0accc8229802321b2827015cf7be774a",
+  "timestamp_utc": "2026-04-26T05:30:25.754810+00:00"
+}
