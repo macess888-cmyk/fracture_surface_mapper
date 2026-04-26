@@ -2,10 +2,20 @@
   "case_id": "case_002_exit_available_watch",
   "classification": "FRACTURE",
   "finding_definitions": {
-    "claim_action_gap": "public claim does not match execution_surface"
+    "claim_action_gap": "public claim does not match execution_surface",
+    "cross_scale_mismatch": "local action creates broader system effect without matching accountability",
+    "dependency_state_unclear": "dependency condition is not current, explicit, or verifiable",
+    "entry_exit_discontinuity": "entry condition and exit condition are not both explicit",
+    "present_state_proof_missing": "execution proceeds without independently provable present-state conditions",
+    "role_asymmetry": "rule does not appear to hold under role reversal"
   },
   "findings": [
-    "claim_action_gap"
+    "claim_action_gap",
+    "present_state_proof_missing",
+    "dependency_state_unclear",
+    "role_asymmetry",
+    "cross_scale_mismatch",
+    "entry_exit_discontinuity"
   ],
   "hard_boundary": {
     "no_intent_claim": true,
@@ -18,6 +28,14 @@
     "no exit -> coercive structure risk",
     "no present-state proof -> no bind -> no side effect"
   ],
-  "report_body_sha256": "107178a85b7aa551672cabeeaca9adca4dcee23c475941ea8c55465ddb983006",
-  "timestamp_utc": "2026-04-26T05:39:29.063242+00:00"
+  "observer_lenses": {
+    "alpha_omega": "Are entry and exit conditions both explicit?",
+    "asymmetric": "Does authority exceed accountability?",
+    "cross_scale": "Does local action create system-wide effect without matching accountability?",
+    "dynamic": "Does the classification change over time without new evidence?",
+    "supersymmetric": "Does the constraint hold across state, private, media, and institutional actors?",
+    "symmetric": "Would the same rule hold if roles were reversed?"
+  },
+  "report_body_sha256": "6dbc51fff7e3e94d399657fcabef8ef012600ea68df1179c69d6fabaeda8a85c",
+  "timestamp_utc": "2026-04-26T05:47:43.615582+00:00"
 }

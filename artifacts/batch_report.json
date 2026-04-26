@@ -10,9 +10,14 @@
         "authority_without_accountability",
         "claim_action_gap",
         "exit_constraint",
-        "irreversible_harm_path"
+        "irreversible_harm_path",
+        "present_state_proof_missing",
+        "dependency_state_unclear",
+        "role_asymmetry",
+        "cross_scale_mismatch",
+        "entry_exit_discontinuity"
       ],
-      "report_sha256": "3d1564ad65a4a3d1322775a110f6d240d98e50c0def6dea263133687b74e29c8",
+      "report_sha256": "c4370c080d631d7ab1d80ae2159e72a91bff1d08d211c155fafb58c112bb423b",
       "status": "PASS"
     },
     {
@@ -20,9 +25,14 @@
       "case_id": "case_002_exit_available_watch",
       "classification": "FRACTURE",
       "findings": [
-        "claim_action_gap"
+        "claim_action_gap",
+        "present_state_proof_missing",
+        "dependency_state_unclear",
+        "role_asymmetry",
+        "cross_scale_mismatch",
+        "entry_exit_discontinuity"
       ],
-      "report_sha256": "523809530c37e91ec5548931b62f8d8b327364c4fbd10cb8ead0cbf43bea1338",
+      "report_sha256": "1b57136a49ccc914b426c90112ad27572d0ba224d77e27dbd3dc6cb0255b975e",
       "status": "PASS"
     }
   ]

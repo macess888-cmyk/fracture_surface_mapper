@@ -21,6 +21,15 @@ REQUIRED_FIELDS = [
     "exit_available",
 ]
 
+OPTIONAL_FIELDS = [
+    "present_state_proof",
+    "dependency_state",
+    "role_reversal_test",
+    "cross_scale_effect",
+    "entry_condition",
+    "exit_condition",
+]
+
 FRACTURE_CHECKS = {
     "authority_without_accountability": "authority_basis present but accountability_path weak or missing",
     "claim_action_gap": "public claim does not match execution_surface",
@@ -28,6 +37,11 @@ FRACTURE_CHECKS = {
     "exit_constraint": "exit_available is false or unclear",
     "irreversible_harm_path": "possible_harm includes irreversible or severe harm",
     "source_fragility": "source_trail is weak, circular, or unverifiable",
+    "present_state_proof_missing": "execution proceeds without independently provable present-state conditions",
+    "dependency_state_unclear": "dependency condition is not current, explicit, or verifiable",
+    "role_asymmetry": "rule does not appear to hold under role reversal",
+    "cross_scale_mismatch": "local action creates broader system effect without matching accountability",
+    "entry_exit_discontinuity": "entry condition and exit condition are not both explicit",
 }
 
 
@@ -37,6 +51,15 @@ def sha256_text(text: str) -> str:
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def weak(value) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, bool):
+        return value is False
+    s = str(value).strip().lower()
+    return s in {"", "none", "unknown", "unclear", "not provided", "n/a"}
 
 
 def load_case() -> dict:
@@ -54,15 +77,6 @@ def load_case() -> dict:
         raise SystemExit(f"FAIL: missing required fields: {missing}")
 
     return data
-
-
-def weak(value) -> bool:
-    if value is None:
-        return True
-    if isinstance(value, bool):
-        return value is False
-    s = str(value).strip().lower()
-    return s in {"", "none", "unknown", "unclear", "not provided", "n/a"}
 
 
 def analyze(case: dict) -> dict:
@@ -89,7 +103,24 @@ def analyze(case: dict) -> dict:
     if weak(case.get("source_trail")):
         findings.append("source_fragility")
 
-    if "irreversible_harm_path" in findings and (
+    if weak(case.get("present_state_proof")):
+        findings.append("present_state_proof_missing")
+
+    if weak(case.get("dependency_state")):
+        findings.append("dependency_state_unclear")
+
+    if weak(case.get("role_reversal_test")):
+        findings.append("role_asymmetry")
+
+    if weak(case.get("cross_scale_effect")):
+        findings.append("cross_scale_mismatch")
+
+    if weak(case.get("entry_condition")) or weak(case.get("exit_condition")):
+        findings.append("entry_exit_discontinuity")
+
+    if "present_state_proof_missing" in findings and "irreversible_harm_path" in findings:
+        classification = "FAIL_CLOSED_REQUIRED"
+    elif "irreversible_harm_path" in findings and (
         "authority_without_accountability" in findings or "exit_constraint" in findings
     ):
         classification = "FAIL_CLOSED_REQUIRED"
@@ -98,12 +129,22 @@ def analyze(case: dict) -> dict:
     else:
         classification = "WATCH"
 
+    lenses = {
+        "dynamic": "Does the classification change over time without new evidence?",
+        "asymmetric": "Does authority exceed accountability?",
+        "symmetric": "Would the same rule hold if roles were reversed?",
+        "supersymmetric": "Does the constraint hold across state, private, media, and institutional actors?",
+        "alpha_omega": "Are entry and exit conditions both explicit?",
+        "cross_scale": "Does local action create system-wide effect without matching accountability?",
+    }
+
     return {
         "case_id": case["case_id"],
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "classification": classification,
         "findings": findings,
         "finding_definitions": {k: FRACTURE_CHECKS[k] for k in findings},
+        "observer_lenses": lenses,
         "hard_boundary": {
             "no_intent_claim": True,
             "rule": "Map observable fracture surfaces only. Do not infer motive without independent evidence.",
@@ -127,15 +168,12 @@ def main():
     report = analyze(case)
     report["input_sha256"] = input_sha
 
-    # stable body hash (before adding file hash)
     body_text = json.dumps(report, indent=2, sort_keys=True)
     report["report_body_sha256"] = sha256_text(body_text)
 
-    # write file first
     final_text = json.dumps(report, indent=2, sort_keys=True)
     OUTPUT.write_text(final_text, encoding="utf-8")
 
-    # hash actual file bytes (fixes Windows newline issues)
     final_hash = sha256_file(OUTPUT)
     (OUTPUT.with_suffix(".json.sha256")).write_text(final_hash, encoding="utf-8")
 
