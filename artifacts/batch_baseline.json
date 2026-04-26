@@ -1,0 +1,29 @@
+{
+  "batch_status": "PASS",
+  "case_count": 2,
+  "results": [
+    {
+      "case_file": "C:\\Users\\maces\\fracture_surface_mapper\\cases\\case_001_public_power_escalation.json",
+      "case_id": "case_001_public_power_escalation",
+      "classification": "FAIL_CLOSED_REQUIRED",
+      "findings": [
+        "authority_without_accountability",
+        "claim_action_gap",
+        "exit_constraint",
+        "irreversible_harm_path"
+      ],
+      "report_sha256": "2c9b53045094ce6efaf12475a2a77a552cd53dcdd39a2652ff889daecdcb3a3e",
+      "status": "PASS"
+    },
+    {
+      "case_file": "C:\\Users\\maces\\fracture_surface_mapper\\cases\\case_002_exit_available_watch.json",
+      "case_id": "case_002_exit_available_watch",
+      "classification": "FRACTURE",
+      "findings": [
+        "claim_action_gap"
+      ],
+      "report_sha256": "bf47a95bdf568c72e7b4bddb4e3a449838d167205c0d32a455e59ad4c06ba6b4",
+      "status": "PASS"
+    }
+  ]
+}
