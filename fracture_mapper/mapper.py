@@ -67,11 +67,10 @@ def analyze(case: dict) -> dict:
     if not weak(case["authority_basis"]) and weak(case["accountability_path"]):
         findings.append("authority_without_accountability")
 
-    if "claim" in case and "execution_surface" in case:
-        claim = str(case["claim"]).lower()
-        surface = str(case["execution_surface"]).lower()
-        if claim and surface and claim not in surface:
-            findings.append("claim_action_gap")
+    claim = str(case.get("claim", "")).lower()
+    surface = str(case.get("execution_surface", "")).lower()
+    if claim and surface and claim not in surface:
+        findings.append("claim_action_gap")
 
     if weak(case.get("affected_public")):
         findings.append("consent_bypass")
@@ -103,7 +102,7 @@ def analyze(case: dict) -> dict:
         "finding_definitions": {k: FRACTURE_CHECKS[k] for k in findings},
         "hard_boundary": {
             "no_intent_claim": True,
-            "rule": "Map observable fracture surfaces only. Do not infer motive or anti-human intent without independent evidence.",
+            "rule": "Map observable fracture surfaces only. Do not infer motive without independent evidence.",
         },
         "invariant": [
             "no proof -> no claim",
@@ -124,17 +123,20 @@ def main():
     report = analyze(case)
     report["input_sha256"] = input_sha
 
-    output_text = json.dumps(report, indent=2, sort_keys=True)
-    report["output_sha256"] = sha256_text(output_text)
+    # hash BEFORE adding hash field (stable)
+    body_text = json.dumps(report, indent=2, sort_keys=True)
+    report["report_body_sha256"] = sha256_text(body_text)
 
     final_text = json.dumps(report, indent=2, sort_keys=True)
+    final_hash = sha256_text(final_text)
+
     OUTPUT.write_text(final_text, encoding="utf-8")
-    (OUTPUT.with_suffix(".json.sha256")).write_text(sha256_text(final_text), encoding="utf-8")
+    (OUTPUT.with_suffix(".json.sha256")).write_text(final_hash, encoding="utf-8")
 
     print("PASS: fracture report generated")
     print(f"CLASSIFICATION: {report['classification']}")
     print(f"OUTPUT: {OUTPUT}")
-    print(f"OUTPUT SHA256: {sha256_text(final_text)}")
+    print(f"OUTPUT SHA256: {final_hash}")
 
 
 if __name__ == "__main__":
